@@ -1,0 +1,22 @@
+{
+  "comments": {
+    "document": "Documents/Development/Conventions/CodingConvention.md",
+    "section": "주석",
+    "vocabulary": "Documents/Development/Conventions/Comments/vocabulary.json",
+    "decisions": "Documents/Development/Conventions/Comments/decisions.json",
+    "checks": {
+      "summaryPeriod": true,
+      "inlinePeriod": false,
+      "methodSummaryEnding": "니다",
+      "methodSummaryExceptions": [" Implementation"],
+      "phraseForbiddenEnding": "다",
+      "fieldSummaryOnly": true,
+      "requireClassSummary": true,
+      "constantFiles": "*Constants.cs"
+    }
+  },
+  "commits": {
+    "document": "Documents/Development/GitWorkflow.md",
+    "section": "커밋 메시지"
+  }
+}
