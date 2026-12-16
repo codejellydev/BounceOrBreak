@@ -116,22 +116,11 @@ namespace CodeJelly.BounceOrBreak.Game.Trampoline
             }
             distanceFromStart += closestProjectionLength;
 
-            // 노말 벡터 계산
-            Vector2 segmentDirection = (_linePoints[closestSegmentIndex + 1] - _linePoints[closestSegmentIndex]).normalized;
-            Vector2 normal = new Vector2(-segmentDirection.y, segmentDirection.x); // 90도 반시계방향 회전
-
-            // 노말 벡터는 항상 Upward를 향해야 함
-            if (normal.y < 0f)
-            {
-                normal = -normal;
-            }
-
             return new ContactInfo
             {
                 ContactPoint = contactPoint,
                 ClosestSegmentIndex = closestSegmentIndex,
-                DistanceFromStart = distanceFromStart,
-                Normal = normal.normalized
+                DistanceFromStart = distanceFromStart
             };
         }
         #endregion

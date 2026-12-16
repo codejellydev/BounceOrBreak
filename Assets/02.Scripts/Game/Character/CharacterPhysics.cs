@@ -116,7 +116,10 @@ namespace CodeJelly.BounceOrBreak.Game.Character
             Vector2 direction;
             if (currentSpeed > GameConstants.Character.MIN_VELOCITY_FOR_REFLECT)
             {
-                Vector2 reflected = Vector2.Reflect(velocityBeforeCollision.normalized, parameters.Normal).normalized;
+                Vector2 incomingDirection = velocityBeforeCollision.normalized;
+                Vector2 reflected = (0f < Vector2.Dot(incomingDirection, parameters.Normal))
+                    ? incomingDirection
+                    : Vector2.Reflect(incomingDirection, parameters.Normal).normalized;
                 direction = Vector2.Lerp(reflected, parameters.Normal, parameters.NormalBias).normalized; // 노말 방향 가중치 고려하여 디렉션 블렌딩
             }
             else

@@ -9,6 +9,19 @@ namespace CodeJelly.BounceOrBreak.Game.Trampoline
     [Serializable]
     public class TrampolineSpawnData
     {
+        #region Constructors
+        public TrampolineSpawnData()
+        { }
+
+        public TrampolineSpawnData(TrampolineType type, TrampolineConfig config, Vector2[] points)
+        {
+            _type = type;
+            _config = config;
+            _points = points;
+        }
+        #endregion
+
+
         #region Properties
         public TrampolineType Type => _type;
 

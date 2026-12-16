@@ -189,9 +189,10 @@ namespace CodeJelly.BounceOrBreak.Game.Trampoline
         /// TrampolineSpawnData에 정의된 Trampoline을 Pool에서 꺼내 스폰합니다.
         /// </summary>
         /// <param name="spawnData">스폰할 Trampoline의 정의</param>
-        public void Spawn(TrampolineSpawnData spawnData)
+        /// <returns>스폰된 Trampoline. 실패 시 null</returns>
+        public ITrampoline Spawn(TrampolineSpawnData spawnData)
         {
-            Spawn(spawnData.Type, spawnData.Config, spawnData.Points);
+            return Spawn(spawnData.Type, spawnData.Config, spawnData.Points);
         }
 
         /// <summary>

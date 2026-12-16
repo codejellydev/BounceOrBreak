@@ -35,7 +35,7 @@ namespace CodeJelly.BounceOrBreak.Game.Trampoline
             public float DistanceFromStart { get; set; }
 
             /// <summary>
-            /// 노말 벡터.
+            /// Egg가 닿은 면의 바깥쪽 노말 벡터. 선 끝에서는 둥근 끝을 따라 바깥을 향함.
             /// </summary>
             public Vector2 Normal { get; set; }
         }
@@ -97,20 +97,27 @@ namespace CodeJelly.BounceOrBreak.Game.Trampoline
                 return;
             }
 
+            // PlatformEffector2D가 one-way로 통과시킨 접촉도 콜백이 호출되므로 제외
+            if (collision.enabled == false)
+            {
+                AppLogger.Debug($"[{Type}Trampoline] Passed through: id={GetInstanceID()}, velocity={collision.relativeVelocity}.");
+
+                return;
+            }
+
             if (collision.gameObject.TryGetComponent<IBounceable>(out var bounceable) == false)
             {
                 return;
             }
 
-            Vector2 relativeVelocity = collision.relativeVelocity;
-            if (relativeVelocity.y > 0f) // 위로 올라가는 중이면 무시
-            {
-                return;
-            }
+            ContactPoint2D contact = collision.GetContact(0);
+            ContactInfo contactInfo = AnalyzeContactInfo(contact.point);
 
-            // 접촉 지점 계산
-            Vector2 contactPoint = collision.GetContact(0).point;
-            ProcessBounce(bounceable, contactPoint, relativeVelocity);
+            // ContactPoint2D.normal은 Egg에서 Trampoline 쪽을 향하므로 뒤집음
+            contactInfo.Normal = -contact.normal;
+
+            // 물리 엔진이 콜백 전에 이미 충돌을 처리하므로, 여기서 건너뛰면 Egg를 튕기지 않고 밀어내기만 함
+            ProcessBounce(bounceable, contactInfo, collision.relativeVelocity);
 
             UsageCount++;
 
@@ -297,7 +304,7 @@ namespace CodeJelly.BounceOrBreak.Game.Trampoline
                 return;
             }
 
-            AppLogger.Info($"[{Type}Trampoline] Despawned. UsageCount: {UsageCount}, Lifetime: {Lifetime:F2}s");
+            AppLogger.Info($"[{Type}Trampoline] Despawned. Id: {GetInstanceID()}, UsageCount: {UsageCount}, Lifetime: {Lifetime:F2}s");
 
             _isInitialized = false;
             CancelLifetimeTimer();
@@ -306,18 +313,15 @@ namespace CodeJelly.BounceOrBreak.Game.Trampoline
         }
 
         /// <summary>
-        /// 라인의 특정 지점에서의 접촉 정보를 계산합니다.
+        /// 라인의 특정 지점에서 Normal을 제외한 접촉 정보를 계산합니다.
         /// </summary>
         protected abstract ContactInfo AnalyzeContactInfo(Vector2 contactPoint);
 
         /// <summary>
         /// 튕김 처리를 수행합니다.
         /// </summary>
-        protected virtual void ProcessBounce(IBounceable bounceable, Vector2 contactPoint, Vector2 velocityBeforeCollision)
+        protected virtual void ProcessBounce(IBounceable bounceable, ContactInfo contactInfo, Vector2 velocityBeforeCollision)
         {
-            // 접촉 정보 분석
-            ContactInfo contactInfo = AnalyzeContactInfo(contactPoint);
-
             bool isCenter = IsContactAtCenter(contactInfo);
 
             float bounceForce = isCenter
@@ -339,7 +343,7 @@ namespace CodeJelly.BounceOrBreak.Game.Trampoline
                 ContactPoint = contactInfo.ContactPoint
             });
 
-            AppLogger.Debug($"[{Type}Trampoline] Bounce: force={bounceForce}, isCenter={isCenter}, contactPoint={contactPoint}.");
+            AppLogger.Debug($"[{Type}Trampoline] Bounce: id={GetInstanceID()}, force={bounceForce}, isCenter={isCenter}, contactPoint={contactInfo.ContactPoint}, velocity={velocityBeforeCollision}, normal={contactInfo.Normal}.");
         }
 
         /// <summary>

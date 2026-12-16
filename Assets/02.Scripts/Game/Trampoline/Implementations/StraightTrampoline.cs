@@ -19,8 +19,6 @@ namespace CodeJelly.BounceOrBreak.Game.Trampoline
         #region Private Variables
         private Vector2 _startPoint;
         private Vector2 _endPoint;
-        private Vector2 _lineDirection;
-        private Vector2 _normal;
         #endregion
 
 
@@ -54,7 +52,7 @@ namespace CodeJelly.BounceOrBreak.Game.Trampoline
 
             Spawn();
 
-            AppLogger.Debug("[StraightTrampoline] Initialized.");
+            AppLogger.Debug($"[StraightTrampoline] Initialized: id={GetInstanceID()}, points={_startPoint}-{_endPoint}.");
 
             return true;
         }
@@ -88,7 +86,6 @@ namespace CodeJelly.BounceOrBreak.Game.Trampoline
             return new ContactInfo
             {
                 ContactPoint = contactPoint,
-                Normal = _normal,
                 DistanceFromStart = distanceFromStart,
                 ClosestSegmentIndex = 0  // 선분이 하나뿐이므로 항상 0
             };
@@ -103,14 +100,6 @@ namespace CodeJelly.BounceOrBreak.Game.Trampoline
         private void CalculateLineProperties()
         {
             _lineLength = Vector2.Distance(_startPoint, _endPoint);
-            _lineDirection = (_endPoint - _startPoint).normalized;
-            _normal = new Vector2(-_lineDirection.y, _lineDirection.x); // 90도 반시계방향 회전
-
-            // 노말 벡터는 항상 Upward를 향해야 함
-            if (_normal.y < 0f)
-            {
-                _normal = -_normal;
-            }
         }
         #endregion
     }
