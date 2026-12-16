@@ -403,6 +403,106 @@
           "promoted": false
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "tool": "review-page",
+      "auto": 0,
+      "asked": 16,
+      "overturned": 6,
+      "items": [
+        {
+          "kind": "inline",
+          "original": "이미 면에서 멀어지던 속도를 반사하면 면 쪽으로 뒤집히므로 그대로 씀",
+          "chosen": null,
+          "reason": "삭제",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "Egg가 닿은 면의 바깥쪽 법선. 선 끝에서는 둥근 끝을 따라 바깥을 향함.",
+          "chosen": "Egg가 닿은 면의 바깥쪽 노말 벡터. 선 끝에서는 둥근 끝을 따라 바깥을 향함.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "inline",
+          "original": "PlatformEffector2D가 one-way로 통과시킨 접촉도 콜백은 오므로 제외",
+          "chosen": "PlatformEffector2D가 one-way로 통과시킨 접촉도 콜백이 호출되므로 제외",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "inline",
+          "original": "물리 엔진이 콜백 전에 이미 충돌을 처리하므로, 여기서 건너뛰면 소진 없는 충돌이 됨",
+          "chosen": "물리 엔진이 콜백 전에 이미 충돌을 처리하므로, 여기서 건너뛰면 Egg를 튕기지 않고 밀어내기만 함",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "라인의 특정 지점에서의 접촉 정보를 계산합니다.\nNormal은 OnCollisionEnter2D에서 채웁니다.",
+          "chosen": "라인의 특정 지점에서 Normal을 제외한 접촉 정보를 계산합니다.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "Trampoline이 Egg를 한 번 튕길 때까지 기다립니다.",
+          "chosen": null,
+          "reason": "삭제",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "스폰 지점과 GoalPort를 피한 시험용 Trampoline의 중심.",
+          "chosen": "스폰 지점과 GoalPort를 피한 Trampoline의 중심.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "튕겼다고 볼 최소 거리. 선에 붙어 미끄러지는 Egg가 머무는 거리(약 0.37)보다 충분히 큼.",
+          "chosen": "튕긴 것으로 취급할 최소 거리.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "세로 Trampoline은 어느 쪽에서 온 Egg든 그 쪽으로 튕깁니다.",
+          "chosen": "세로 Trampoline은 Egg를 온 쪽으로 튕깁니다.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "멀어지던 Egg와 겹친 채 놓인 Trampoline도 Egg를 한 번 튕기고, Egg는 가던 쪽으로 나갑니다.",
+          "chosen": "멀어지던 Egg와 겹치게 놓인 Trampoline은 Egg를 가던 쪽으로 한 번 튕깁니다.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "inline",
+          "original": "접촉한 스텝 뒤 한 스텝 더 지켜봐 두 번 튕기지 않는지도 확인",
+          "chosen": "두 번 튕기지 않는지 한 스텝 더 진행해 확인",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "GameScene을 열고 다른 Trampoline을 치운 뒤, 시험할 Trampoline 하나만 놓습니다.",
+          "chosen": "GameScene을 열고 기존 Trampoline을 회수한 뒤, 테스트할 Trampoline 하나만 스폰합니다.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "inline",
+          "original": "Wall에 반사돼 돌아와도 판정이 흔들리지 않도록 가장 멀리 간 거리로 봄",
+          "chosen": "Wall에 반사돼 돌아와도 결과가 바뀌지 않도록 가장 멀리 간 거리로 비교",
+          "reason": "",
+          "promoted": false
+        }
+      ]
     }
   ]
 }
