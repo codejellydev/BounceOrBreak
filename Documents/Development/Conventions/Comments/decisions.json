@@ -247,6 +247,162 @@
           "promoted": false
         }
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "tool": "review-page",
+      "auto": 0,
+      "asked": 37,
+      "overturned": 11,
+      "items": [
+        {
+          "kind": "summary",
+          "original": "테스트에서 GameScene을 열고 플레이를 진행시키는 클래스.",
+          "chosen": "GameScene을 열고 플레이를 진행시키는 테스트용 클래스.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "inline",
+          "original": "빌드 목록에 없는 씬이므로 에디터 API로 로드",
+          "chosen": "Build Settings에 없는 씬이므로 EditorSceneManager로 로드",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "라운드를 재시작하고 한 프레임 기다립니다. 시간은 Open과 같이 멈춰 둡니다.",
+          "chosen": "시간을 멈춘 채 라운드를 재시작하고 한 프레임 기다립니다.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "활성 Egg를 다른 색의 열린 GoalPort로 옮겨, 포트에 붙잡힐 때까지 기다립니다.",
+          "chosen": "활성 Egg를 다른 색의 열린 GoalPort로 옮겨 붙잡히게 합니다.",
+          "reason": "\"포트에\"나 GoalPort에 같은 단어 추가하면 좋을듯",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "활성 Egg를 낙하 경계로 옮겨 게임오버시킵니다.",
+          "chosen": "활성 Egg를 FallDetector로 옮겨 게임오버시킵니다.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "inline",
+          "original": "에디터가 포커스를 잃으면 게임이 스스로 정지하므로 실패가 아닌 판정 불가로 처리",
+          "chosen": "에디터가 포커스를 잃으면 게임이 자동 정지하므로 실패 대신 Inconclusive로 처리",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "재시작하기 전에 진행해 둘 상황.",
+          "chosen": "재시작 직전의 게임 상황.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "튕기고 득점한 뒤 플레이 중.",
+          "chosen": "Egg가 Trampoline에 튕기고 득점한 뒤 플레이 중.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "튕기고 득점한 뒤 정지 중.",
+          "chosen": "Egg가 Trampoline에 튕기고 득점한 뒤 정지 중.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "색이 다른 포트에 Egg가 붙잡혀 있는 중.",
+          "chosen": "색이 다른 GoalPort에 Egg가 붙잡혀 있는 중.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "씬에 있는 Egg와 Trampoline의 개수를 Pool에 있는 것까지 셉니다.",
+          "chosen": "Pool에 있는 것을 포함한 Egg와 Trampoline의 개수를 반환합니다.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "씬과 객체의 상태를 읽어 StateSnapshot을 만드는 클래스.\n필드를 직접 나열하지 않고 리플렉션으로 모두 읽으므로, 새로 생긴 필드도 비교 대상이 됩니다.",
+          "chosen": "씬과 객체의 상태를 리플렉션으로 읽어 StateSnapshot을 만드는 클래스.\n새로 생긴 필드도 자동으로 비교 대상이 됩니다.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "Unity 컴포넌트에서 읽을 프로퍼티. 해당 프로퍼티가 있는 컴포넌트에만 적용.",
+          "chosen": "Unity 컴포넌트에서 읽을 프로퍼티.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "재시작 여부와 무관하게 달라지는 필드.",
+          "chosen": "비교하지 않을 필드. 실행마다 달라지거나 다음 사용 전에 새로 생성됨.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "inline",
+          "original": "Round마다 _selectorWave가 비워져 다음 스폰에서 새로 생성됨",
+          "chosen": "이전 Round의 Selector가 남지만 _selectorWave가 비워져 다음 스폰에서 새로 생성됨",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "이미 읽은 객체. 서로 참조하는 객체를 끝없이 따라가지 않게 함.",
+          "chosen": "이미 읽은 객체. 순환 참조에서 무한 재귀를 방지.",
+          "reason": "사실 가능하다면 _visited 라는 변수명도 좀 더 정확하면 좋긴 할듯",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "씬의 모든 오브젝트와 지정한 객체에서 이어지는 상태를 읽습니다.",
+          "chosen": "씬의 모든 오브젝트와 service에서 참조로 이어지는 객체의 상태를 읽습니다.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "오브젝트 하나와 그 자식의 상태를 읽습니다.",
+          "chosen": "target과 그 자식의 상태를 읽습니다.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "값을 비교할 수 있는 문자열로 바꿉니다.",
+          "chosen": "값을 비교용 문자열로 변환합니다.",
+          "reason": "",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "ReactiveProperty처럼 현재 값을 가진 타입의 프로퍼티를 반환합니다.",
+          "chosen": null,
+          "reason": "삭제",
+          "promoted": false
+        },
+        {
+          "kind": "summary",
+          "original": "객체의 모든 필드를 상속받은 것까지 읽습니다.",
+          "chosen": "객체의 필드를 프로젝트 타입인 부모 클래스까지 읽습니다.",
+          "reason": "",
+          "promoted": false
+        }
+      ]
     }
   ]
 }
