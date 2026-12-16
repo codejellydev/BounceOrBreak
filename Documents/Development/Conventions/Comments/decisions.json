@@ -2,7 +2,7 @@
   "fields": {
     "round": {
       "date": "검수한 날",
-      "tool": "검수 방식. chat은 대화, review-page는 검수 페이지, dev-workflow는 검수 도구",
+      "tool": "검수 방식. chat은 대화, review-page는 검수 페이지",
       "auto": "규칙으로 자동 수정한 수",
       "asked": "사람에게 물은 수",
       "overturned": "추천과 다르게 고른 수. 세지 않았으면 null"
