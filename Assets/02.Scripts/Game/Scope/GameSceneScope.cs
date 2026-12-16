@@ -7,6 +7,7 @@ using CodeJelly.BounceOrBreak.Game.Gameplay.Pause;
 using CodeJelly.BounceOrBreak.Game.Gameplay.Score;
 using CodeJelly.BounceOrBreak.Game.Gameplay.UI;
 using CodeJelly.BounceOrBreak.Game.Trampoline;
+using CodeJelly.BounceOrBreak.Game.UI.Message;
 using CodeJelly.BounceOrBreak.Game.UI.Navigation;
 using CodeJelly.BounceOrBreak.Game.UI.Panel;
 using UnityEngine;
@@ -70,6 +71,8 @@ namespace CodeJelly.BounceOrBreak.Game.Scope
             // Navigation
             builder.RegisterComponent(_panelRoot);
             builder.RegisterEntryPoint<UIPanelRootRegistrar>();
+            builder.Register<MessagePanelPresenter>(Lifetime.Scoped)
+                   .As<IUIPanel>();
             builder.Register<PausePanelPresenter>(Lifetime.Scoped)
                    .As<IUIPanel>();
 
