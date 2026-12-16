@@ -25,22 +25,30 @@ main
 - 수정 후 main, develop 양쪽 머지
 
 ### Feature 브랜치
-
-#### feat/gameplay
-핵심 게임플레이 로직  
-- Character, Physics
-
-#### feat/systems
-Core 및 게임 시스템 관리
-- Core 레이어 (ResourceManager, SceneLoader), InputSystem
-
-#### feat/view
-UI 및 시청각 표현
-- VFX, SFX, Animation, HUD
+- `feat/gameplay`: 핵심 규칙과 동작
+- `feat/systems`: 공통 기반과 시스템
+- `feat/view`: UI와 시청각 표현
 
 ---
 
 ## 네이밍 규칙
 
-- Feature: `feat/[기능명]`
+- Feature: `feat/[영역]`
 - Hotfix: `hotfix/[이슈명]`
+
+---
+
+## 커밋 메시지
+
+영어로 쓴다. 제목 한 줄을 쓰고, 세부가 필요하면 불릿으로 덧붙인다.
+
+- 제목에는 변경 전체를 아우르는 내용을 쓴다
+- 불릿 수는 작업량에 맞춘다. 제목으로 충분하면 쓰지 않고, 많아도 5개를 넘기지 않는다
+- 이름이 바뀐 함수처럼 diff에서 바로 보이는 것은 나열하지 않는다
+
+```
+Retry failed requests
+
+- Wait longer after each attempt
+- Give up after the last attempt
+```
